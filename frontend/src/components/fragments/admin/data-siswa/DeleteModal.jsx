@@ -13,8 +13,6 @@ const DeleteModal = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const dataSiswa = useSelector(selectedDataDelete);
 
-  console.log(dataSiswa);
-
   const handleDelete = async () => {
     setLoading(true);
 
