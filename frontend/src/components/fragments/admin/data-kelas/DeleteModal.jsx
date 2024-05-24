@@ -39,7 +39,7 @@ const DeleteModal = ({ onClose }) => {
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-[425px] h-[200px] rounded-md shadow-md bg-white"
       >
-        <div className="p-4 border-b">
+        <div className="py-4 px-6 border-b">
           <HeaderModal
             titile={"Konfimasi Hapus"}
             onClose={onClose}
