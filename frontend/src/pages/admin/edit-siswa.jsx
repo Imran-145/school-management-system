@@ -188,7 +188,7 @@ const EditSiswaPage = () => {
     PhotoRef.current.click();
   };
   return (
-    <div className="  mx-6 mb-16  grid  bg-white grid-cols-1 rounded-lg py-4 px-6 gap-8 lg:grid-cols-4">
+    <div className="  mx-6 mb-16  grid  bg-white grid-cols-1 rounded-lg py-6 px-6 gap-8 lg:grid-cols-4">
       <div className=" flex justify-start  items-center flex-col">
         <div
           className="relative cursor-pointer w-[150px] overflow-hidden   h-[150px] rounded-full border  bg-white"
@@ -308,7 +308,7 @@ const EditSiswaPage = () => {
               type={"text"}
               id="tempatLahir"
               {...register("tempatLahir", {
-                required: "Tempat Lahir di perlukan.",
+                required: "Tempat Lahir tidak boleh kosong.",
                 maxLength: {
                   value: 50,
                   message: "Tempat Lahir maksimal 20 karakter.",
@@ -330,7 +330,7 @@ const EditSiswaPage = () => {
               id="TanggalLahir"
               value={tanggalLahir}
               {...register("tanggalLahir", {
-                required: "Tanggal Lahir di perlukan.",
+                required: "Tanggal Lahir tidak boleh kosong.",
               })}
               className="py-1.5 h-8  bg-white border text-gray-500 text-xs border-gray-400 w-full rounded-md outline-neutral  px-2"
             />
@@ -345,7 +345,7 @@ const EditSiswaPage = () => {
             <select
               id="Jenis Kelamin"
               {...register("jenisKelamin", {
-                required: "Jenis Kelamin di perlukan.",
+                required: "Jenis Kelamin tidak boleh kosong.",
               })}
               className="py-1.5 h-8  bg-white border text-gray-500 text-xs border-gray-400 w-full rounded-md outline-neutral  px-2"
             >
