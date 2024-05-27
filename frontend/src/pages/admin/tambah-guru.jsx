@@ -56,6 +56,7 @@ const TambahGuruPage = () => {
   };
 
   useEffect(() => {
+    setLoading(true);
     const getKelas = async () => {
       try {
         const res = await axios.get(HOST + "/api/kelas/get-kelas", {
@@ -65,10 +66,13 @@ const TambahGuruPage = () => {
         setKelasDB(res.data.kelas);
       } catch (error) {
         responseError(error);
+      } finally {
+        setLoading(false);
       }
     };
 
     const getMapel = async () => {
+      setLoading(true);
       try {
         const res = await axios.get(HOST + "/api/mapel/get-mapel", {
           withCredentials: true,
@@ -77,14 +81,14 @@ const TambahGuruPage = () => {
         setMapel(res.data.mapel);
       } catch (error) {
         responseError(error);
+      } finally {
+        setLoading(false);
       }
     };
 
     getKelas();
     getMapel();
   }, []);
-
-  console.log(mapel);
 
   useEffect(() => {
     const seen = {};
