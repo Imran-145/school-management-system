@@ -13,8 +13,6 @@ const DeleteModal = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const dataMapel = useSelector(selectedDataDelete);
 
-  console.log(dataMapel);
-
   const handleDelete = async () => {
     setLoading(true);
 

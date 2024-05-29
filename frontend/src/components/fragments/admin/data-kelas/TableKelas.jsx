@@ -64,7 +64,7 @@ const TableKelas = ({
                 Posisi Kelas
               </th>
 
-              <th className="sr-only"></th>
+              <th className="opacity-0 px-3 ">Edit</th>
             </tr>
           </thead>
           <tbody>
