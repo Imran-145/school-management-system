@@ -38,7 +38,7 @@ const TableSiswa = ({
 
   const HandleCopyText = (text) => {
     navigator.clipboard.writeText(text).then(() => {
-      toast.info("Succes mengambil data");
+      toast.info("berhasil menyalin data");
     });
   };
 
