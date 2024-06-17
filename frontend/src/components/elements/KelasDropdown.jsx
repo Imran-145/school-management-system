@@ -43,15 +43,28 @@ const KelasDropdown = ({ onSelectKelas }) => {
     }
   }, [dataKelas]);
 
-  const handleInputClick = () => {
-    setIsOpen((prev) => setIsOpen(!prev));
+  const handleInputClick = (event) => {
+    event.stopPropagation();
+    setIsOpen(!isOpen);
   };
 
   const handleSelectKelas = (value) => {
     setSelectedKelas(value);
     onSelectKelas(value);
-    handleInputClick();
+    setIsOpen(false);
   };
+
+  useEffect(() => {
+    const handleclickOutSide = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleclickOutSide);
+
+    return () => document.removeEventListener("mousedown", handleclickOutSide);
+  }, [isOpen]);
 
   return (
     <div ref={dropdownRef} className="relative w-28">
@@ -69,14 +82,14 @@ const KelasDropdown = ({ onSelectKelas }) => {
         )}
       </div>
       {isOpen && (
-        <div className="absolute mt-1 w-full bg-white border z-50 border-gray-400 rounded shadow">
+        <div className="absolute mt-1   w-full bg-white border z-50 border-gray-400 rounded shadow">
           <ul className="max-h-40 overflow-y-auto">
             {kelas &&
               kelas.map((kel) => (
                 <li
                   key={kel}
                   onClick={() => handleSelectKelas(kel)}
-                  className="px-4 py-2 text-xs hover:bg-gray-200 cursor-pointer"
+                  className="px-4 py-2 text-center text-xs hover:bg-gray-200 cursor-pointer"
                 >
                   {kel}
                 </li>
