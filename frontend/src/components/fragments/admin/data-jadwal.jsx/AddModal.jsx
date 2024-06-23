@@ -66,19 +66,6 @@ const AddModal = ({ onClose }) => {
     }
   };
 
-  const onSelectDay = (value) => {
-    console.log(value);
-    setValue("hari", value);
-  };
-
-  const onSelectKelas = (value) => {
-    setValue("kelas", value);
-  };
-
-  const onSelectIdKelas = (value) => {
-    setValue("namaKelas", value);
-  };
-
   return (
     <Modal onClose={onClose}>
       <div
@@ -146,11 +133,13 @@ const AddModal = ({ onClose }) => {
               >
                 Kelas
               </label>
-              <KelasDropdown
-                {...register("kelas", {
-                  required: "kelas diperlukan.",
-                })}
-                onSelectKelas={onSelectKelas}
+              <Controller
+                name="kelas"
+                control={control}
+                rules={{ required: "Kelas diperulakan" }}
+                render={({ field: { onChange, value } }) => (
+                  <KelasDropdown value={value} onChange={onChange} />
+                )}
               />
               <span className="text-xs h-4 text-neutral2 block">
                 {errors.kelas && errors.kelas.message}
@@ -164,12 +153,17 @@ const AddModal = ({ onClose }) => {
               >
                 Nama Kelas
               </label>
-              <NamaKelasDropdown
-                onSelectIdKelas={onSelectIdKelas}
-                kelas={kelas}
-                {...register("namaKelas", {
-                  required: "Nama Kelas diperlukan.",
-                })}
+              <Controller
+                control={control}
+                name="namaKelas"
+                rules={{ required: "Nama Kelas diperlukan." }}
+                render={({ field: { onChange, value } }) => (
+                  <NamaKelasDropdown
+                    onChange={onChange}
+                    value={value}
+                    kelas={kelas}
+                  />
+                )}
               />
               <span className="text-xs h-4 text-neutral2 block">
                 {errors.namaKelas && errors.namaKelas.message}
@@ -183,11 +177,13 @@ const AddModal = ({ onClose }) => {
               >
                 Hari
               </label>
-              <DayDropdown
-                onSelectDay={onSelectDay}
-                {...register("hari", {
-                  required: "Hari diperlukan.",
-                })}
+              <Controller
+                control={control}
+                name="hari"
+                rules={{ required: "Hari diperlukan." }}
+                render={({ field: { onChange, value } }) => (
+                  <DayDropdown onChange={onChange} value={value} />
+                )}
               />
               <span className="text-xs h-4 text-neutral2 block">
                 {errors.hari && errors.hari.message}
