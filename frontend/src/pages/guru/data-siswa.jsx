@@ -1,7 +1,7 @@
 import CustomDropdown from "@/components/elements/DropDown";
 import Student from "../../assets/svg/Teacher.svg";
-import TableSiswa from "@/components/fragments/guru/walikelas/TableSiswa";
-import DeleteModal from "@/components/fragments/guru/walikelas/DeleteModal";
+import TableSiswa from "@/components/fragments/guru/data-murid/TableSiswa";
+import DeleteModal from "@/components/fragments/guru/data-murid/DeleteModal";
 import {
   selectedDataDeleteMany,
   setDataDeleteMany,
@@ -22,20 +22,20 @@ import {
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import AddModal from "@/components/fragments/guru/walikelas/AddModal";
-import DeleteManyModal from "@/components/fragments/guru/walikelas/DeleteManyModal";
+import AddModal from "@/components/fragments/guru/data-murid/AddModal";
+import DeleteManyModal from "@/components/fragments/guru/data-murid/DeleteManyModal";
 import FilterSiswa from "@/components/elements/wali-kelas/FilterSiswa";
-import EditModal from "@/components/fragments/guru/walikelas/EditModal";
+import EditModal from "@/components/fragments/guru/data-murid/EditModal";
 
 import { useNavigate } from "react-router-dom";
 import ExelJs from "exceljs";
 import { saveAs } from "file-saver";
 import ReactToPrint from "react-to-print";
-import PrintComponent from "@/components/fragments/guru/walikelas/PrintModal";
+import PrintComponent from "@/components/fragments/guru/data-murid/PrintModal";
 
 const selectRow = [7, 14, 21, 28];
 
-const DataKelasguruPage = () => {
+const DataMuridPageguru = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const buttonFilterRef = useRef();
@@ -162,11 +162,9 @@ const DataKelasguruPage = () => {
     }, 500);
   };
 
-  console.log(dataSiswa);
-
   return (
     <section className="px-6 py-4 mb-4 ">
-      <div className="border bg-white border-t-gray-300 border-l-gray-300 p-4 mb-6 md:max-w-[300px] border-r-4 border-b-4 border-neutral  rounded-md">
+      {/* <div className="border bg-white border-t-gray-300 border-l-gray-300 p-4 mb-6 md:max-w-[300px] border-r-4 border-b-4 border-neutral  rounded-md">
         <div className="flex items-center mb-4 justify-between">
           <h3 className="text-sm  font-bold">Detail Kelas</h3>
         </div>
@@ -205,7 +203,7 @@ const DataKelasguruPage = () => {
             )}
           </p>
         </div>
-      </div>
+      </div> */}
       <div className="w-full flex-between gap-6">
         <div className="relative flex w-full  md:max-w-[300px]">
           <input
@@ -437,4 +435,4 @@ const exportToExcel = async (data, kelas, nama) => {
   saveAs(blob, "rekap_absen.xlsx");
 };
 
-export default DataKelasguruPage;
+export default DataMuridPageguru;
