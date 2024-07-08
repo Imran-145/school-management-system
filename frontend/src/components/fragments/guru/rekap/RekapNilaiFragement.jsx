@@ -11,9 +11,9 @@ import ExcelJS from "exceljs";
 import ReactToPrint, { useReactToPrint } from "react-to-print";
 import DropdownTahunAjaran from "@/components/elements/DropdownTahunAjaran";
 import DropdownSemester from "@/components/elements/DropdownSemester";
-import TableNilai from "./TableNilai";
+import TableNilai from "../../TableNilai";
 import { data } from "autoprefixer";
-import PrintComponentNilai from "./PrintModalNilai";
+import PrintComponentNilai from "../../PrintModalNilai";
 
 const RekapNilaiFragment = () => {
   const menuRef = useRef(null);
@@ -33,7 +33,12 @@ const RekapNilaiFragment = () => {
       setLoading(true);
       try {
         const res = await axios.get(HOST + "/api/nilai/rekap-nilai", {
-          params: { semester, tahunAjaran },
+          params: {
+            semester,
+            tahunAjaran,
+            kelas: userData.waliKelas.kelas,
+            nama: userData.waliKelas.nama,
+          },
           withCredentials: true,
         });
 
@@ -58,9 +63,7 @@ const RekapNilaiFragment = () => {
       }
     };
 
-    if (semester && tahunAjaran) {
-      getData();
-    }
+    getData();
   }, [semester, tahunAjaran]);
 
   const handleSelectAjaran = (value) => {
