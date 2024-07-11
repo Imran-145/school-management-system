@@ -187,6 +187,7 @@ const AddModal = ({ onClose }) => {
               <input
                 type="number"
                 name=""
+                placeholder="0-100"
                 className="block w-full text-xs bg-white border border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded-md shadow leading-tight focus:outline-neutral focus:shadow-outline "
                 id="nilai"
                 {...register("nilai", {
@@ -223,7 +224,7 @@ const AddModal = ({ onClose }) => {
                 })}
                 readOnly
                 disabled
-                className="block w-full text-xs bg-white border border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded-md shadow leading-tight focus:outline-neutral focus:shadow-outline "
+                className="block w-full text-xs bg-white border disabled:pointer-events-none disabled:bg-gray-100 border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded-md shadow leading-tight focus:outline-neutral focus:shadow-outline "
                 id="tahunAjaran"
               />
               <span className="text-xs h-4 text-neutral2 block">
@@ -243,7 +244,7 @@ const AddModal = ({ onClose }) => {
                 readOnly
                 disabled
                 {...register("semester")}
-                className="block w-full text-xs bg-white border border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded-md shadow leading-tight focus:outline-neutral focus:shadow-outline "
+                className="block w-full text-xs bg-white border disabled:pointer-events-none disabled:bg-gray-100 border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded-md shadow leading-tight focus:outline-neutral focus:shadow-outline "
                 id="nilai"
               />
               <span className="text-xs h-4 text-neutral2 block">
