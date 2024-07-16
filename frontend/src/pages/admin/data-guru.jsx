@@ -3,7 +3,10 @@ import ExcelJs from "exceljs";
 import CustomDropdown from "@/components/elements/DropDown";
 import DropdownFilter from "@/components/elements/DropDownFilter";
 import HeaderBox from "@/components/elements/data-guru/HeaderBox";
-import { selectedDataDeleteMany } from "@/store/slices/admin-slice";
+import {
+  selectedDataDelete,
+  selectedDataDeleteMany,
+} from "@/store/slices/admin-slice";
 import { HOST } from "@/util/constant";
 import { formatDate } from "@/util/formatDate";
 import responseError from "@/util/services";
@@ -13,13 +16,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import TableGuru from "@/components/fragments/admin/data-guru.jsx/TableGuru";
-import DeleteModal from "@/components/fragments/admin/data-guru.jsx/DeleteModal";
-import DeleteManyModal from "@/components/fragments/admin/data-guru.jsx/DeleteManyModal";
+import DeleteModal from "@/components/fragments/ModalDelete";
+import DeleteManyModal from "@/components/fragments/ModalDeleteMany";
 
 const selectRow = [7, 14, 21, 28];
 
 const DataGuruPage = () => {
   const dataChecked = useSelector(selectedDataDeleteMany);
+  const dataDelete = useSelector(selectedDataDelete);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [dataGuru, setDataGuru] = useState([]);
@@ -36,49 +40,6 @@ const DataGuruPage = () => {
     jenisKelamin: "",
     bidangStudi: "",
   });
-  const columns = useMemo(
-    () => [
-      {
-        Header: "NIP",
-        accessor: "nip",
-      },
-      {
-        Header: "Nama",
-        accessor: "nama",
-      },
-      {
-        Header: "Jenis Kelamin",
-        accessor: "jenisKelamin",
-      },
-      {
-        Header: "Tempat Lahir",
-        accessor: "tempatLahir",
-      },
-
-      {
-        Header: "Tanggal Lahir",
-        accessor: (row) => `${formatDate(row.tanggalLahir)}`,
-      },
-      {
-        Header: "Bidang Studi",
-        accessor: "bidangStudi",
-      },
-      {
-        Header: "Alamat",
-        accessor: "alamat",
-      },
-      {
-        Header: "Status",
-        accessor: "status",
-      },
-      {
-        Header: "Wali Kelas",
-        accessor: (row) =>
-          `${row.waliKelas ? row.waliKelas.kelas + row.waliKelas.nama : ""}`,
-      },
-    ],
-    []
-  );
 
   useEffect(() => {
     const getGuru = async () => {
@@ -163,8 +124,6 @@ const DataGuruPage = () => {
     }));
   };
 
-  console.log(dataGuru);
-
   return (
     <section className="px-6 py-4 mb-4 ">
       <HeaderBox dataDetail={dataDetail} loading={loading} />
@@ -174,6 +133,7 @@ const DataGuruPage = () => {
             type="search"
             placeholder="Cari nama dan nip dari guru."
             value={search}
+            id="search"
             disabled={loading}
             onChange={handleSearch}
             className="w-full rounded-full e disabled:cursor-not-allowed py-2 pr-2 pl-10 text-xs border border-gray-400 outline-offset-0 outline-1 outline-neutral"
@@ -254,11 +214,19 @@ const DataGuruPage = () => {
           />
         )}
       </div>
-      {isDeleteGuru && <DeleteModal onClose={handleToggleDeleteOne} />}
+      {isDeleteGuru && (
+        <DeleteModal
+          onClose={handleToggleDeleteOne}
+          url={"/api/guru/delete-one-guru/" + dataDelete._id}
+          title={"Apakah anda yakin ingin menghapus guru?"}
+        />
+      )}
       {isDeleteManyGuru && (
         <DeleteManyModal
           onClose={handleToggleDeleteMany}
           setAllCheck={setAllCheck}
+          url={"/api/guru/delete-many-guru"}
+          title={"Apakah anda yakin ingin mengapus guru terpilih?"}
         />
       )}
     </section>
