@@ -175,7 +175,7 @@ const ListSidebarAdmin = () => {
   };
 
   return (
-    <ul className="w-full  h-[80vh] overflow-auto">
+    <ul className="w-full py-1 h-[80vh] overflow-auto">
       {Navlist.map((list) => (
         <li
           onClick={() => handleDropdown(list.id)}
