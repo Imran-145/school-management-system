@@ -11,6 +11,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Edit, Edit2, Plus, Trash, X } from "lucide-react";
 import { selectedUserData, setUserData } from "@/store/slices/auth-slice";
+import DropdownBidangStudi from "@/components/elements/DropdownBidangStudi";
 
 const ProfileGuruPage = () => {
   const userData = useSelector(selectedUserData);
@@ -62,8 +63,8 @@ const ProfileGuruPage = () => {
       setValue("bidangStudi", userData.bidangStudi);
       setValue("alamat", userData.alamat);
       setValue("waliKelas", {
-        kelas: userData?.waliKelas.kelas,
-        nama: userData?.waliKelas.nama,
+        kelas: userData?.waliKelas?.kelas,
+        nama: userData?.waliKelas?.nama,
       });
       setPhoto(userData.photo);
     } else {
@@ -294,8 +295,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8 bg-white border-gray-300 focus-within:border-neutral  text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8 bg-white border-gray-300   text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.nama && errors.nama.message}
@@ -318,8 +319,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
 
               <span className="text-xs h-4 block mt-1 text-neutral2">
@@ -337,7 +338,7 @@ const ProfileGuruPage = () => {
                 readOnly={isNoEdit}
                 type={"text"}
                 id="password"
-                placeholder="Password tidak ditampilkan untuk keamanan"
+                placeholder="Password tidak ditampilkan demi keamanan"
                 {...register("password", {
                   maxLength: {
                     value: 50,
@@ -351,8 +352,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.password && errors.password.message}
@@ -379,8 +380,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.tempatLahir && errors.tempatLahir.message}
@@ -405,8 +406,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.tanggalLahir && errors.tanggalLahir.message}
@@ -435,8 +436,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2"
-                } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600"
+                } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.phone && errors.phone.message}
@@ -467,8 +468,8 @@ const ProfileGuruPage = () => {
                   className={`${
                     isNoEdit
                       ? "focus-within:border-white border-white border-b-2"
-                      : "border-b-2"
-                  } py-1.5 h-8  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                      : "border-b-2 focus-within:border-blue-600"
+                  } py-1.5 h-8  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
                 >
                   <option value="">Pilih jenis kelamin</option>
                   <option value="Laki-Laki">Laki-Laki</option>
@@ -495,8 +496,8 @@ const ProfileGuruPage = () => {
                 className={`${
                   isNoEdit
                     ? "focus-within:border-white border-white border-b-2"
-                    : "border-b-2 "
-                } py-1.5 h-[12]  bg-white border-gray-300 focus-within:border-neutral   text-gray-500 text-xs  w-full  focus-within:outline-none`}
+                    : "border-b-2 focus-within:border-blue-600 "
+                } py-1.5 h-[12]  bg-white border-gray-300    text-gray-500 text-xs  w-full  focus-within:outline-none`}
               />
             </div>
             <div className="mb-2">
@@ -506,14 +507,7 @@ const ProfileGuruPage = () => {
               >
                 Bidang Studi
               </label>
-              <input
-                type={"text"}
-                id="bidangStudi"
-                name="bidangStudi"
-                value={bidangStudi}
-                readOnly
-                className="py-1.5 h-8  bg-white  text-gray-500 text-xs  w-full rounded-md focus-within:outline-none "
-              />
+              <DropdownBidangStudi disabled={true} />
               <span className="text-xs h-4 block mt-1 text-neutral2">
                 {errors.bidangStudi && errors.bidangStudi.message}
               </span>
@@ -529,7 +523,10 @@ const ProfileGuruPage = () => {
                 type={"text"}
                 id="waliKelas"
                 name="waliKelas"
-                value={`${waliKelas.kelas} ${waliKelas.nama}`}
+                value={
+                  `${waliKelas?.kelas} ${waliKelas?.nama}` ||
+                  "Tidak sebagai wali kelas."
+                }
                 readOnly
                 className="py-1.5 h-8  bg-white  text-gray-500 text-xs  w-full rounded-md focus-within:outline-none "
               />
