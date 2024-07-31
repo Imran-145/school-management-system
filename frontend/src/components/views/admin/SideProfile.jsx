@@ -41,8 +41,8 @@ const SideProfile = forwardRef(({ handleClose }, ref) => {
 
   const hangleChangeImage = async (e) => {
     const file = e.target.files[0];
-
-    if (!file.type.includes(ALLOWED_FILE_TYPES)) {
+    console.log(file.type);
+    if (!ALLOWED_FILE_TYPES.includes(file.type)) {
       return toast.error("Format file tidak di dukung");
     } else if (file.size > MAX_FILE_SIZE) {
       return toast.error("Ukuran File Maksimal 1 MB.");
@@ -55,7 +55,7 @@ const SideProfile = forwardRef(({ handleClose }, ref) => {
         const res = await axios.post(
           HOST + "/api/auth/add-profile-image",
           formData,
-          { withCredentials: true }
+          { withCredentials: true },
         );
 
         if (res.status === 200) {
@@ -162,7 +162,7 @@ const SideProfile = forwardRef(({ handleClose }, ref) => {
             type="file"
             name="image"
             ref={uploadRef}
-            accept=".png, .jpg, .jpeg"
+            accept="image/* "
             onChange={hangleChangeImage}
             className="hidden"
           />

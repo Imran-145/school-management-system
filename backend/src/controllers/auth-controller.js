@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import ResponseError from "../error/response-error.js";
 import fs from "fs";
-import s3 from "../util/aws3.js";
+import cloudinary from "../util/aws3.js";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import Siswa from "../models/siswa-model.js";
 import Kelas from "../models/kelas-model.js";
@@ -140,30 +140,26 @@ export const uploadProfileImage = async (req, res, next) => {
       throw new ResponseError(400, "Foto di butuhkan");
     }
 
-    const fileStream = fs.createReadStream(req.file.path);
-
-    const uploadParams = {
-      Bucket: process.env.AWS_S3_BUCKET,
-      Key: `profiles/${Date.now().toString()}-${req.file.originalname}`,
-      Body: fileStream,
-      ACL: "public-read",
-    };
-
-    const data = await s3.send(new PutObjectCommand(uploadParams));
-
-    const fileName = `https://${process.env.AWS_S3_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${uploadParams.Key}`;
+    // Upload ke Cloudinary
+    const result = await cloudinary.uploader.upload(req.file.path, {
+      folder: "scholarcy",
+      public_id: `${Date.now().toString()}-${req.file.originalname}`,
+    });
 
     let userUpdate;
 
     if (req.role === "admin") {
       userUpdate = await Admin.findByIdAndUpdate(
         { _id: req.userId },
-        { foto: fileName },
-        { runValidators: true, new: true }
+        { foto: result.secure_url },
+        { runValidators: true, new: true },
       );
     }
 
-    await res.status(200).json({
+    // Optional: hapus file local setelah upload
+    fs.unlinkSync(req.file.path);
+
+    res.status(200).json({
       success: true,
       message: "Berhasil unggah gambar",
       foto: userUpdate.foto,
@@ -194,14 +190,14 @@ export const updateProfile = async (req, res, next) => {
       updatedUser = await Admin.findByIdAndUpdate(
         id,
         { $set: update },
-        { runValidators: true, new: true }
+        { runValidators: true, new: true },
       ).select("-password");
     } else if (role === "guru") {
       delete req.body.waliKelas;
       updatedUser = await Guru.findByIdAndUpdate(
         id,
         { $set: update },
-        { new: true, runValidators: true }
+        { new: true, runValidators: true },
       )
         .select("-password")
         .populate("waliKelas");
@@ -209,7 +205,7 @@ export const updateProfile = async (req, res, next) => {
       updatedUser = await Siswa.findByIdAndUpdate(
         id,
         { $set: update },
-        { new: true, runValidators: true }
+        { new: true, runValidators: true },
       ).select("-password");
     }
 

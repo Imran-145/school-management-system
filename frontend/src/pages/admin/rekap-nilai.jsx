@@ -48,11 +48,11 @@ const RekapNilaiPageadmin = () => {
 
         if (res.status === 200) {
           const sortMapel = res.data.nilai.sort((a, b) =>
-            a.mataPelajaran.kode.localeCompare(b.mataPelajaran.kode)
+            a.mataPelajaran.kode.localeCompare(b.mataPelajaran.kode),
           );
 
           const uniqueMapel = Array.from(
-            new Set(sortMapel.map((mapel) => mapel.mataPelajaran.kode))
+            new Set(sortMapel.map((mapel) => mapel.mataPelajaran.kode)),
           );
 
           setDataMapel(uniqueMapel);
@@ -155,7 +155,7 @@ const RekapNilaiPageadmin = () => {
                   dataMapel,
                   dataKelas,
                   tahunAjaran,
-                  semester
+                  semester,
                 )
               }
               className="rounded-md py-2 border disabled:cursor-not-allowed text-xs px-4 shadow-sm hover:border-neutral bg-white font-medium flex-center gap-2 border-gray-400"
@@ -218,7 +218,7 @@ const getUniqueStudents = (data) => {
   });
 
   return Array.from(uniqueStudentMap.values()).sort((a, b) =>
-    a.nama.localeCompare(b.nama)
+    a.nama.localeCompare(b.nama),
   );
 };
 
@@ -236,14 +236,14 @@ const exportToExcel = async (data, dataMapel, kelas, tahunAjaran, semester) => {
         (nilai) =>
           nilai.siswa._id === siswa._id &&
           nilai.mataPelajaran.kode === mapel &&
-          nilai.kategori === "tugas"
+          nilai.kategori === "tugas",
       );
 
       const nilaiUjian = data.find(
         (nilai) =>
           nilai.siswa._id === siswa._id &&
           nilai.mataPelajaran.kode === mapel &&
-          nilai.kategori === "ujian"
+          nilai.kategori === "ujian",
       );
 
       const tugasScore = nilaiTugas ? nilaiTugas.nilai : 0;
@@ -263,7 +263,7 @@ const exportToExcel = async (data, dataMapel, kelas, tahunAjaran, semester) => {
 
   // Step 3: Rank Students Based on Their Averages
   const siswaWithRanking = [...siswaWithAverage].sort(
-    (a, b) => b.average - a.average
+    (a, b) => b.average - a.average,
   );
 
   let currentRank = 1;
@@ -355,13 +355,13 @@ const exportToExcel = async (data, dataMapel, kelas, tahunAjaran, semester) => {
         (nilai) =>
           nilai.siswa._id === siswa.siswa._id &&
           nilai.mataPelajaran.kode === mapel &&
-          nilai.kategori === "tugas"
+          nilai.kategori === "tugas",
       );
       const nilaiUjian = data.find(
         (nilai) =>
           nilai.siswa._id === siswa.siswa._id &&
           nilai.mataPelajaran.kode === mapel &&
-          nilai.kategori === "ujian"
+          nilai.kategori === "ujian",
       );
       return [
         nilaiTugas ? nilaiTugas.nilai : "-",
